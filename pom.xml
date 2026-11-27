@@ -14,7 +14,6 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <selenide.version>7.19.1</selenide.version>
         <selenium.version>4.54.0</selenium.version>
-<!--        <allure.version>2.32.0</allure.version>-->
         <allure.version>3.1.1</allure.version>
         <allure.report.version>2.46.1</allure.report.version>
         <aspectj.version>1.9.25</aspectj.version>
@@ -106,12 +105,6 @@
             <version>${aspectj.version}</version>
             <scope>test</scope>
         </dependency>
-<!--        <dependency>-->
-<!--            <groupId>ch.qos.logback</groupId>-->
-<!--            <artifactId>logback-classic</artifactId>-->
-<!--            <version>1.5.6</version>-->
-<!--            <scope>test</scope>-->
-<!--        </dependency>-->
     </dependencies>
 
 </project>
