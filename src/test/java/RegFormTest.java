@@ -10,23 +10,22 @@ public class RegFormTest extends BaseTest {
 
     @Description("Positive filling of registration form test.")
     @Test
-    public void PositiveFillingOfRegFormTest() throws InterruptedException {
+    public void PositiveFillingOfRegFormTest() {
         mainPageSteps.closeExtraPopups();
         mainPageSteps.goToLoginPage();
         mainPageSteps.goToRegistrationPage();
-        regFormSteps.setFirstName();
-        regFormSteps.setLastName();
-        regFormSteps.setPatronymicName();
-        regFormSteps.setPhoneNumber();
-        regFormSteps.setMail();
-        regFormSteps.setPassword();
-        regFormSteps.setRePassword();
+        regFormSteps.setFirstName("Sasha");
+        regFormSteps.setLastName("Sashin");
+        regFormSteps.setPatronymicName("Sashevich");
+        regFormSteps.setPhoneNumber("259999999");
+        regFormSteps.setMail("aa@aa.aa");
+        regFormSteps.setPassword("As000000");
+        regFormSteps.setRePassword("As000000");
         regFormSteps.checkConfirmСonsents();
         regFormSteps.clickFollowDownButton();
-        Thread.sleep(1000);
         regFormSteps.checkAllConfirmСonsents();
         regFormSteps.clickAgreeButton();
         regFormSteps.clickNextButton();
-        regFormSteps.verifyWrapperTitle();
+        regFormSteps.verifyWrapperTitle("Введите код");
     }
 }
