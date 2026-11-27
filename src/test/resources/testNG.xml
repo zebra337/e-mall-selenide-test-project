@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="MainTest">
+
+    <test name="RegFormTest">
+        <classes>
+            <class name="RegFormTest">
+                <methods>
+                    <include name="PositiveFillingOfRegFormTest"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>

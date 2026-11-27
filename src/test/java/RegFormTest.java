@@ -1,17 +1,12 @@
-import com.codeborne.selenide.WebDriverRunner;
 import org.openqa.selenium.By;
 import org.testng.annotations.Test;
-
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.open;
 
-public class RegFormTest {
+public class RegFormTest extends BaseTest {
 
     @Test
     public void PositiveFillingOfRegFormTest() throws InterruptedException {
-        open("https://emall.by/");
-        WebDriverRunner.getWebDriver().manage().window().maximize();
 
         $(By.xpath("//button[contains(@class, 'colour_white__FyCpn')]")).click();
         $(By.xpath("//button[contains(@class, 'colour_white__FyCpn')]")).click();
