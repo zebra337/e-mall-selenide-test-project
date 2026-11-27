@@ -1,3 +1,4 @@
+import io.qameta.allure.Description;
 import org.openqa.selenium.By;
 import org.testng.annotations.Test;
 import static com.codeborne.selenide.Condition.text;
@@ -5,6 +6,7 @@ import static com.codeborne.selenide.Selenide.$;
 
 public class RegFormTest extends BaseTest {
 
+    @Description("Positive filling of registration form test.")
     @Test
     public void PositiveFillingOfRegFormTest() throws InterruptedException {
 
