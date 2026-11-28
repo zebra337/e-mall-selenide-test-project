@@ -28,14 +28,14 @@ public class RegFormSteps {
     public void setRePassword(String rePassword) {
         regFormPage.rePasswordField.setValue(rePassword);
     }
-    public void checkConfirmСonsents() {
+    public void checkConfirmConsents() {
         regFormPage.userAgreementCheckBox.click();
         regFormPage.userDataCheckBox.click();
     }
     public void clickFollowDownButton() {
         regFormPage.followDownButton.click();
     }
-    public void checkAllConfirmСonsents() {
+    public void checkAllConfirmConsents() {
         regFormPage.checkAllCheckBox.click();
     }
     public void clickAgreeButton() {

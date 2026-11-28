@@ -1,7 +1,7 @@
-import by.emall.models.RegData;
-import by.emall.utils.JsonReader;
+import by.emall.models.TestData;
 import by.emall.steps.MainPageSteps;
 import by.emall.steps.RegFormSteps;
+import by.emall.utils.JsonReader;
 import io.qameta.allure.Description;
 import org.testng.annotations.Test;
 
@@ -11,23 +11,23 @@ public class RegFormTest extends BaseTest {
     RegFormSteps regFormSteps = new RegFormSteps();
 
     @Description("Positive filling of registration form test.")
-    @Test(enabled = true, dataProvider = "regData", dataProviderClass = JsonReader.class)
-    public void PositiveFillingOfRegFormTest(RegData regData) {
+    @Test(dataProvider = "testData", dataProviderClass = JsonReader.class)
+    public void PositiveFillingOfRegFormTest(TestData testData) {
         mainPageSteps.closeExtraPopups();
         mainPageSteps.goToLoginPage();
         mainPageSteps.goToRegistrationPage();
-        regFormSteps.setFirstName(regData.getFirstName());
-        regFormSteps.setLastName(regData.getLastName());
-        regFormSteps.setPatronymicName(regData.getPatronymicName());
-        regFormSteps.setPhoneNumber(regData.getPhoneNumber());
-        regFormSteps.setMail(regData.getMail());
-        regFormSteps.setPassword(regData.getPassword());
-        regFormSteps.setRePassword(regData.getRePassword());
-        regFormSteps.checkConfirmСonsents();
+        regFormSteps.setFirstName(testData.getRegData().getFirstName());
+        regFormSteps.setLastName(testData.getRegData().getLastName());
+        regFormSteps.setPatronymicName(testData.getRegData().getPatronymicName());
+        regFormSteps.setPhoneNumber(testData.getRegData().getPhoneNumber());
+        regFormSteps.setMail(testData.getRegData().getMail());
+        regFormSteps.setPassword(testData.getRegData().getPassword());
+        regFormSteps.setRePassword(testData.getRegData().getRePassword());
+        regFormSteps.checkConfirmConsents();
         regFormSteps.clickFollowDownButton();
-        regFormSteps.checkAllConfirmСonsents();
+        regFormSteps.checkAllConfirmConsents();
         regFormSteps.clickAgreeButton();
         regFormSteps.clickNextButton();
-        regFormSteps.verifyWrapperTitle(regData.getWrapperTitle());
+        regFormSteps.verifyWrapperTitle(testData.getRegData().getWrapperTitle());
     }
 }

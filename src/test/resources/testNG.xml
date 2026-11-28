@@ -2,7 +2,7 @@
 
 <suite name="MainTest">
 
-    <test name="RegFormTest">
+    <test name="MainTest">
         <classes>
             <class name="RegFormTest">
                 <methods>
