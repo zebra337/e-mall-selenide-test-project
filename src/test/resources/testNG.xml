@@ -6,7 +6,12 @@
         <classes>
             <class name="RegFormTest">
                 <methods>
-                    <include name="PositiveFillingOfRegFormTest"/>
+                    <include name="positiveFillingOfRegFormTest"/>
+                </methods>
+            </class>
+            <class name="SortingOfGoodsTest">
+                <methods>
+                    <include name="sortingBySizeOfTires"/>
                 </methods>
             </class>
         </classes>
