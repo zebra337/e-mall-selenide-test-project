@@ -11,23 +11,40 @@ import java.util.List;
 
 public class JsonReader {
 
-    @DataProvider(name = "testData")
-    public Object[][] getTestData() throws IOException {
-        String filePath = "src/test/resources/test-data/testData.json";
-        List<TestData> testDataList = readTestDataFromJson(filePath);
-        Object[][] data = new Object[testDataList.size()][1];
-        for (int i = 0; i < testDataList.size(); i++) {
-            data[i][0] = testDataList.get(i);
-        }
-        return data;
+    private static final String FILE_PATH = "src/test/resources/test-data/testData.json";
+
+    @DataProvider(name = "regData")
+    public Object[][] getRegData() throws IOException {
+
+        List<TestData> testDataList = readTestDataFromJson(FILE_PATH);
+
+        return testDataList.stream()
+                .filter(data -> data.getRegData() != null)
+                .map(data -> new Object[]{data})
+                .toArray(Object[][]::new);
+    }
+
+    @DataProvider(name = "sizeOfTireData")
+    public Object[][] getSizeOfTireData() throws IOException {
+
+        List<TestData> testDataList = readTestDataFromJson(FILE_PATH);
+
+        return testDataList.stream()
+                .filter(data -> data.getSizeOfTireData() != null)
+                .map(data -> new Object[]{data})
+                .toArray(Object[][]::new);
     }
 
     private List<TestData> readTestDataFromJson(String filePath) throws IOException {
+
         ObjectMapper objectMapper = new ObjectMapper();
         File file = new File(filePath);
+
         try (FileInputStream fis = new FileInputStream(file)) {
-            return objectMapper.readValue(fis, new TypeReference<>() {
-            });
+            return objectMapper.readValue(
+                    fis,
+                    new TypeReference<List<TestData>>() {}
+            );
         }
     }
 }

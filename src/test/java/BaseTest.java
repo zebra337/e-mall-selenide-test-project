@@ -2,6 +2,7 @@ import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.logevents.SelenideLogger;
 import io.qameta.allure.selenide.AllureSelenide;
 import io.qameta.allure.selenide.LogType;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 
@@ -9,7 +10,7 @@ import java.util.ResourceBundle;
 import java.util.logging.Level;
 
 import static com.codeborne.selenide.Browsers.CHROME;
-import static com.codeborne.selenide.Selenide.open;
+import static com.codeborne.selenide.Selenide.*;
 
 public class BaseTest {
 
@@ -30,5 +31,11 @@ public class BaseTest {
     @BeforeMethod
     public void goToUrl() {
         open(URL);
+    }
+
+    @AfterMethod
+    public void clearData() {
+        clearBrowserLocalStorage();
+        clearBrowserCookies();
     }
 }

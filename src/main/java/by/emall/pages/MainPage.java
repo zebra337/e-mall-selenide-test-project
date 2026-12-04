@@ -21,7 +21,6 @@ public class MainPage {
     public SelenideElement sectionAutoLink = $x("//span[contains(text(),'Авто')]");
 
     public SelenideElement tiresLink = $x("//a[text()='Шины']");
-    public SelenideElement r18Button = $x("//a[text()='Летние R18']");
 
     public ElementsCollection productNamesText = $$x("//a[@class='vertical_title__FM_Ud']");
 }

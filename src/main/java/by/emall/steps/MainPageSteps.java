@@ -5,7 +5,7 @@ import com.codeborne.selenide.SelenideElement;
 import java.time.Duration;
 import static com.codeborne.selenide.Condition.matchText;
 import static com.codeborne.selenide.Condition.text;
-
+import static com.codeborne.selenide.Selenide.$x;
 
 public class MainPageSteps {
 
@@ -40,15 +40,19 @@ public class MainPageSteps {
     public void goToAllTires() {
         mainPage.tiresLink.click();
     }
-    public void chooseR18Size() {
-        mainPage.r18Button.click();
+    public void chooseSizeOfTire(String sizeXPath) {
+        $x(sizeXPath).click();
     }
-    public void verifyCorrectSorting() {
+
+    public void verifyCorrectSorting(String sizeName) {
         do {
+            int a = 1;
             String firstNameBefore = mainPage.productNamesText.first().text();
             mainPage.productNamesText.first().shouldNotHave(text(firstNameBefore), Duration.ofSeconds(10));
             for (SelenideElement nameOfProduct : mainPage.productNamesText) {
-                nameOfProduct.shouldHave(matchText("\\d{3}\\s*/\\s*\\d{2}\\s*R18"));
+                nameOfProduct.shouldHave(matchText(sizeName));
+                System.out.println(a + nameOfProduct.getText());
+                a++;
             }
             goToNextPage();
         } while (mainPage.nextPageButton.isDisplayed());
