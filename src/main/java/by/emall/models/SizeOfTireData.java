@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class SizeOfTireData {
-    String sizeName;
+    String sizeInProdCart;
+    String sizeInName;
     String sizeXPath;
 }

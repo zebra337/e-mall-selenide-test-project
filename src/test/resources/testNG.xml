@@ -11,7 +11,8 @@
             </class>
             <class name="SortingOfGoodsTest">
                 <methods>
-                    <include name="sortingBySizeOfTires"/>
+                    <include name="sortingBySizeOfTiresUsingName"/>
+                    <include name="sortingBySizeOfTiresUsingProdCard"/>
                 </methods>
             </class>
         </classes>

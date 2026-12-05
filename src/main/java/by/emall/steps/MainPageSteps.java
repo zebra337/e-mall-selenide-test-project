@@ -1,15 +1,12 @@
 package by.emall.steps;
 
 import by.emall.pages.MainPage;
-import com.codeborne.selenide.SelenideElement;
-import java.time.Duration;
-import static com.codeborne.selenide.Condition.matchText;
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Selenide.$x;
+import by.emall.pages.ProductsPage;
 
 public class MainPageSteps {
 
     MainPage mainPage = new MainPage();
+    ProductsPage productsPage = new ProductsPage();
 
     public void closeExtraPopups() {
         mainPage.closeCookiesButton.click();
@@ -25,36 +22,5 @@ public class MainPageSteps {
     }
     public void openCatalog() {
         mainPage.catalogButton.click();
-    }
-    public void showAllSortingPosition() {
-        mainPage.showAllButton.click();
-    }
-    public void goToNextPage() {
-        if (mainPage.nextPageButton.isDisplayed()) {
-            mainPage.nextPageButton.click();
-        }
-    }
-    public void goToAutoGoods() {
-        mainPage.sectionAutoLink.hover();
-    }
-    public void goToAllTires() {
-        mainPage.tiresLink.click();
-    }
-    public void chooseSizeOfTire(String sizeXPath) {
-        $x(sizeXPath).click();
-    }
-
-    public void verifyCorrectSorting(String sizeName) {
-        do {
-            int a = 1;
-            String firstNameBefore = mainPage.productNamesText.first().text();
-            mainPage.productNamesText.first().shouldNotHave(text(firstNameBefore), Duration.ofSeconds(10));
-            for (SelenideElement nameOfProduct : mainPage.productNamesText) {
-                nameOfProduct.shouldHave(matchText(sizeName));
-                System.out.println(a + nameOfProduct.getText());
-                a++;
-            }
-            goToNextPage();
-        } while (mainPage.nextPageButton.isDisplayed());
     }
 }
