@@ -9,10 +9,12 @@
                     <include name="positiveFillingOfRegFormTest"/>
                 </methods>
             </class>
-            <class name="SortingOfGoodsTest">
+            <class name="SortOfGoodsTest">
                 <methods>
-                    <include name="sortingBySizeOfTiresUsingName"/>
-                    <include name="sortingBySizeOfTiresUsingProdCard"/>
+                    <include name="sortBySizeOfTiresUsingName"/>
+                    <include name="sortBySizeOfTiresUsingProdCard"/>
+                    <include name="sortByPriceAsc"/>
+                    <include name="sortByPriceDesc"/>
                 </methods>
             </class>
         </classes>
