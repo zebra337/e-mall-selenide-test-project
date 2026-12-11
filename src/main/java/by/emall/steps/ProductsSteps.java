@@ -1,48 +1,24 @@
 package by.emall.steps;
 
 import by.emall.pages.ProductsPage;
+import by.emall.utils.FullDownloadPage;
+import by.emall.utils.NormalizePrice;
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 import org.testng.Assert;
-import java.time.Duration;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.$x;
 
-public class ProductsPageSteps {
+public class ProductsSteps {
 
     ProductsPage productsPage = new ProductsPage();
-
-    private String normalizePrice(String price) {
-        return price
-                .replace("ƃ", "")
-                .replace("\u00A0", "")
-                .replaceAll("\\s+", "")
-                .replace(",", ".");
-    }
-
-    private Double parsePrice(String priceText) {
-        return Double.parseDouble(
-                priceText.replace("ƃ", "")
-                        .replace("\u00A0", "")
-                        .replace(" ", "")
-                        .replace(',', '.')
-        );
-    }
-
-    private List<Double> collectAllPrices() {
-        List<Double> prices = new ArrayList<>();
-        do {
-            fullDownload();
-            for (SelenideElement productPrice : productsPage.productPrice.snapshot()) {
-                prices.add(parsePrice(productPrice.getOwnText()));
-            }
-            goToNextPage();
-        } while (productsPage.nextPageButton.isDisplayed());
-        return prices;
-    }
+    FullDownloadPage fullDownloadPage = new FullDownloadPage();
+    NormalizePrice normalizePrice = new NormalizePrice();
 
     public void showAllSortingPosition() {
         productsPage.showAllButton.click();
@@ -82,19 +58,14 @@ public class ProductsPageSteps {
         productsPage.condensedMilkLink.click();
     }
 
-    public void fullDownload() {
-        String firstNameBefore = productsPage.productNamesText.first().text();
-        productsPage.productNamesText.first().shouldNotHave(text(firstNameBefore), Duration.ofSeconds(10));
-    }
-
     public void chooseSizeOfTire(String sizeXPath) {
         $x(sizeXPath).click();
     }
 
     public void verifyCorrectSortInProdName(String sizeInName) {
         do {
-            fullDownload();
-            for (SelenideElement productName : productsPage.productNamesText) {
+            fullDownloadPage.fullDownload();
+            for (SelenideElement productName : productsPage.productNames) {
                 productName.shouldHave(matchText(sizeInName));
             }
             goToNextPage();
@@ -103,8 +74,8 @@ public class ProductsPageSteps {
 
     public void verifyCorrectSortInProdCard(String sizeInProdCart) {
         do {
-            fullDownload();
-            List<String> productUrls = productsPage.productNamesText
+            fullDownloadPage.fullDownload();
+            List<String> productUrls = productsPage.productNames
                     .stream()
                     .map(el -> el.getAttribute("href"))
                     .collect(Collectors.toList());
@@ -121,10 +92,22 @@ public class ProductsPageSteps {
                 productsPage.tireRxxField.shouldHave(text(sizeInProdCart));
                 Selenide.closeWindow();
                 Selenide.switchTo().window(original);
-                productsPage.productNamesText.first().shouldBe(visible);
+                productsPage.productNames.first().shouldBe(visible);
             }
             goToNextPage();
         } while (productsPage.nextPageButton.isDisplayed());
+    }
+
+    private List<Double> collectAllPrices() {
+        List<Double> prices = new ArrayList<>();
+        do {
+            fullDownloadPage.fullDownload();
+            for (SelenideElement productPrice : productsPage.productPrices.snapshot()) {
+                prices.add(normalizePrice.parsePrice(productPrice.getOwnText()));
+            }
+            goToNextPage();
+        } while (productsPage.nextPageButton.isDisplayed());
+        return prices;
     }
 
     public void verifySortByPriceAsc() {
@@ -147,5 +130,21 @@ public class ProductsPageSteps {
                 Assert.assertTrue(prev >= curr);
             }
         }
+    }
+
+    public void addProductsToCart(int goodsQuantity) {
+        addedProducts.clear();
+        for (int i = 0; i < goodsQuantity; i++) {
+            String name = productsPage.productNames.get(i).getText();
+            String price = productsPage.productPrices.get(i).getText();
+            productsPage.addToCartButton.get(i).click();
+            addedProducts.put(name, price);
+        }
+    }
+
+    private final Map<String, String> addedProducts = new LinkedHashMap<>();
+
+    public Map<String, String> getAddedProducts() {
+        return addedProducts;
     }
 }

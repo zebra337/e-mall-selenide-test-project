@@ -3,6 +3,7 @@
 <suite name="MainTest">
 
     <test name="MainTest">
+        <parameter name="productCount" value="2"/>
         <classes>
             <class name="RegFormTest">
                 <methods>
@@ -15,6 +16,12 @@
                     <include name="sortBySizeOfTiresUsingProdCard"/>
                     <include name="sortByPriceAsc"/>
                     <include name="sortByPriceDesc"/>
+                </methods>
+            </class>
+            <class name="CartTest">
+                <methods>
+                    <include name="addGoodsToCartTest"/>
+                    <include name="totalSumInCartTest"/>
                 </methods>
             </class>
         </classes>

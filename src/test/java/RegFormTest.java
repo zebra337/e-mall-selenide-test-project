@@ -10,7 +10,7 @@ public class RegFormTest extends BaseTest {
     MainPageSteps mainPageSteps = new MainPageSteps();
     RegFormSteps regFormSteps = new RegFormSteps();
 
-    @Description("Positive filling of registration form test.")
+    @Description("Positive filling of registration form.")
     @Test(dataProvider = "regData", dataProviderClass = JsonReader.class)
     public void positiveFillingOfRegFormTest(TestData testData) {
         mainPageSteps.closeExtraPopups();

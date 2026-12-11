@@ -5,10 +5,8 @@ import io.qameta.allure.selenide.LogType;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
-
 import java.util.ResourceBundle;
 import java.util.logging.Level;
-
 import static com.codeborne.selenide.Browsers.CHROME;
 import static com.codeborne.selenide.Selenide.*;
 

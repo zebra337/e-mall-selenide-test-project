@@ -12,11 +12,12 @@ public class ProductsPage {
     public SelenideElement sortButton = $x("//div[@class='dropdown_wrapper__KdCg7']//button");
     public SelenideElement sortByAsc = $x("//span[contains(@class, 'AOi9s')][contains(text(), 'еш')]");
     public SelenideElement sortByDesc = $x("//span[contains(@class, 'AOi9s')][contains(text(), 'ож')]");
-    public ElementsCollection productNamesText = $$x("//a[@class='vertical_title__FM_Ud']");
-    public ElementsCollection productPrice = $$x("//span[contains(@class, 'ZI_hw')]");
+    public ElementsCollection productNames = $$x("//a[@class='vertical_title__FM_Ud']");
+    public ElementsCollection productPrices = $$x("//span[contains(@class, 'price_main__ZI_hw')]");
     public SelenideElement sectionAutoLink = $x("//span[contains(text(),'Авто')]");
     public SelenideElement sectionProducts = $x("//span[contains(text(),'Про')]");
     public SelenideElement tiresLink = $x("//a[text()='Шины']");
     public SelenideElement tireRxxField = $x("//a[@class='content_link__4oVIE']");
     public SelenideElement condensedMilkLink = $x("//a[contains(text(), 'Сгу')]");
+    public ElementsCollection addToCartButton = $$x("//div[contains(@class, 'tImgZ')]");
 }

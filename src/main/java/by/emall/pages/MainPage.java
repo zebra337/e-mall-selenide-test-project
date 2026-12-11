@@ -9,6 +9,7 @@ public class MainPage {
     public SelenideElement closeHiButton = $x("//button[contains(@class, 'KB1 banner_button')]");
     public SelenideElement confirmButton = $x("//button[contains(@class, 'confirm_button')]");
     public SelenideElement logInPic = $x("//a[contains(@href, 'login')]");
+    public SelenideElement cartPic = $x("//a[contains(@href, 'cart')]");
     public SelenideElement registrationButton = $x("//button[contains(@class, 'white')]");
     public SelenideElement catalogButton = $x("//button[@class='catalog_button__yhaM7']");
 }
