@@ -10,7 +10,7 @@
                     <include name="positiveFillingOfRegFormTest"/>
                 </methods>
             </class>
-            <class name="SortOfGoodsTest">
+            <class name="SortOfProductsTest">
                 <methods>
                     <include name="sortBySizeOfTiresUsingName"/>
                     <include name="sortBySizeOfTiresUsingProdCard"/>
@@ -20,7 +20,7 @@
             </class>
             <class name="CartTest">
                 <methods>
-                    <include name="addGoodsToCartTest"/>
+                    <include name="addProductsToCartTest"/>
                     <include name="totalSumInCartTest"/>
                 </methods>
             </class>

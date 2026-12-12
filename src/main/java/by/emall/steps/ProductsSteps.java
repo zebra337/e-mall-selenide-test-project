@@ -5,6 +5,7 @@ import by.emall.utils.FullDownloadPage;
 import by.emall.utils.NormalizePrice;
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
+import io.qameta.allure.Step;
 import org.testng.Assert;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -20,6 +21,7 @@ public class ProductsSteps {
     FullDownloadPage fullDownloadPage = new FullDownloadPage();
     NormalizePrice normalizePrice = new NormalizePrice();
 
+    @Step("Click show all button.")
     public void showAllSortingPosition() {
         productsPage.showAllButton.click();
     }
@@ -30,38 +32,47 @@ public class ProductsSteps {
         }
     }
 
+    @Step("Click sort button.")
     public void clickSortButton() {
         productsPage.sortButton.click();
     }
 
+    @Step("Choose asc price.")
     public void chooseAscPrice() {
         productsPage.sortByAsc.click();
     }
 
+    @Step("Choose desc price.")
     public void chooseDescPrice() {
         productsPage.sortByDesc.click();
     }
 
-    public void goToCatAutoGoods() {
+    @Step("Go to \"Auto products\".")
+    public void goToCatAutoProducts() {
         productsPage.sectionAutoLink.hover();
     }
 
+    @Step("Go to \"Grocery products\".")
     public void goToCatGroceryProducts() {
         productsPage.sectionProducts.hover();
     }
 
+    @Step("Go to \"Tires\".")
     public void goToPosAllTires() {
         productsPage.tiresLink.click();
     }
 
+    @Step("Go to \"Condensed milk\".")
     public void goToPosCondensedMilk() {
         productsPage.condensedMilkLink.click();
     }
 
+    @Step("Choose size of tire (from JSON).")
     public void chooseSizeOfTire(String sizeXPath) {
         $x(sizeXPath).click();
     }
 
+    @Step("Verify correct sorting using products names.")
     public void verifyCorrectSortInProdName(String sizeInName) {
         do {
             fullDownloadPage.fullDownload();
@@ -72,6 +83,7 @@ public class ProductsSteps {
         } while (productsPage.nextPageButton.isDisplayed());
     }
 
+    @Step("Verify correct sorting using products cards.")
     public void verifyCorrectSortInProdCard(String sizeInProdCart) {
         do {
             fullDownloadPage.fullDownload();
@@ -98,6 +110,7 @@ public class ProductsSteps {
         } while (productsPage.nextPageButton.isDisplayed());
     }
 
+    @Step("Collect all prices from all pages.")
     private List<Double> collectAllPrices() {
         List<Double> prices = new ArrayList<>();
         do {
@@ -110,16 +123,19 @@ public class ProductsSteps {
         return prices;
     }
 
+    @Step("Verify sorting by prices Asc.")
     public void verifySortByPriceAsc() {
         List<Double> prices = collectAllPrices();
         checkSortPrice(prices, true);
     }
 
+    @Step("Verify sorting by prices Desc.")
     public void verifySortByPriceDesc() {
         List<Double> prices = collectAllPrices();
         checkSortPrice(prices, false);
     }
 
+    @Step("Check sorting by prices (Asc/Desc).")
     private void checkSortPrice(List<Double> prices, boolean ascending) {
         for (int i = 1; i < prices.size(); i++) {
             Double prev = prices.get(i - 1);
@@ -132,9 +148,10 @@ public class ProductsSteps {
         }
     }
 
-    public void addProductsToCart(int goodsQuantity) {
+    @Step("Add products to cart (and collect to Map<String name, String price> addedProducts from products page).")
+    public void addProductsToCart(int productsQuantity) {
         addedProducts.clear();
-        for (int i = 0; i < goodsQuantity; i++) {
+        for (int i = 0; i < productsQuantity; i++) {
             String name = productsPage.productNames.get(i).getText();
             String price = productsPage.productPrices.get(i).getText();
             productsPage.addToCartButton.get(i).click();
