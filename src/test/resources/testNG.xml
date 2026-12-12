@@ -1,0 +1,30 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="MainTest">
+
+    <test name="MainTest">
+        <parameter name="productCount" value="2"/>
+        <classes>
+            <class name="RegFormTest">
+                <methods>
+                    <include name="positiveFillingOfRegFormTest"/>
+                </methods>
+            </class>
+            <class name="SortOfProductsTest">
+                <methods>
+                    <include name="sortBySizeOfTiresUsingName"/>
+                    <include name="sortBySizeOfTiresUsingProdCard"/>
+                    <include name="sortByPriceAsc"/>
+                    <include name="sortByPriceDesc"/>
+                </methods>
+            </class>
+            <class name="CartTest">
+                <methods>
+                    <include name="addProductsToCartTest"/>
+                    <include name="totalSumInCartTest"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>
