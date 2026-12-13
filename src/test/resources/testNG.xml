@@ -1,8 +1,11 @@
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 
-<suite name="MainTest">
+<suite name="MainTest" parallel="true" thread-count="3">
 
     <test name="MainTest">
+        <parameter name="startType" value="selenoid"/>
+        <parameter name="browser" value="chrome"/>
+        <parameter name="version" value="latest"/>
         <parameter name="productCount" value="2"/>
         <classes>
             <class name="RegFormTest">
